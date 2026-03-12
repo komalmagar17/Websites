@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoMaster — World Geography Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="GeographyTrivia.css">
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+<div class="globe-grid"></div>
+
+<div class="container">
+  <header>
+    <div class="logo">🌍 <span>GeoMaster</span></div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <div class="theme-icons"><span>🌙</span><span>☀️</span></div>
+    </button>
+  </header>
+
+  <div class="screen start-screen" id="startScreen">
+    <div class="globe-icon">🌐</div>
+    <h1>World Geography<br>Quiz Challenge</h1>
+    <p>10 randomized geography questions drawn from a massive question bank.<br>Every refresh gives you a new set. How well do you know the world?</p>
+    <div class="stats-row">
+      <div class="stat-pill">⏱ <strong>20s</strong> per question</div>
+      <div class="stat-pill">❓ <strong>10</strong> questions</div>
+      <div class="stat-pill">🌍 <strong>Varied</strong> difficulty</div>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">Start Quiz →</button>
+  </div>
+
+  <div class="screen hidden" id="quizScreen">
+    <div class="quiz-meta">
+      <div class="q-counter">Question <strong id="qNum">1</strong> of 10</div>
+      <div class="score-badge"><div class="dot"></div><span id="liveScore">0 pts</span></div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="timer-row">
+      <span class="timer-label">Time</span>
+      <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+      <span class="timer-num" id="timerNum">20</span>
+    </div>
+    <div class="category-tag" id="catTag">🌍 Geography</div>
+    <div id="streakBadge" class="streak-badge hidden">🔥 <span id="streakNum">0</span> streak!</div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options" id="optionsGrid"></div>
+    <div id="feedbackBanner" class="hidden"></div>
+  </div>
+
+  <div class="screen result-screen hidden" id="resultScreen">
+    <div class="result-globe" id="resultEmoji">🌍</div>
+    <div class="result-title" id="resultTitle">Quiz Complete!</div>
+    <div class="result-subtitle" id="resultSubtitle">Here's how you did</div>
+    <div class="score-circle" id="scoreCircle">
+      <div class="score-inner">
+        <div class="score-num" id="finalScore">0/10</div>
+        <div class="score-label">CORRECT</div>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="result-stat green"><div class="val" id="statCorrect">0</div><div class="lbl">Correct</div></div>
+      <div class="result-stat red"><div class="val" id="statWrong">0</div><div class="lbl">Wrong</div></div>
+      <div class="result-stat gold"><div class="val" id="statStreak">0</div><div class="lbl">Best Streak</div></div>
+    </div>
+    <div class="result-msg" id="resultMsg"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="startQuiz()">🔄 New Quiz</button>
+      <button class="btn-primary" onclick="startQuiz()">Play Again →</button>
+    </div>
+  </div>
+</div>
+<script src="GeographyTrivia.js"></script>
+</body>
+</html>
